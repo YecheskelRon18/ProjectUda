@@ -1,0 +1,77 @@
+```mermaid
+classDiagram
+    %% Core Business Models
+    class BusinessContext {
+        -List~Waiter~ waiters
+        -List~Event~ events
+        -List~Venue~ venues
+    }
+    
+    class Waiter {
+        -int id
+        -String name
+        -int experienceLevel
+        -boolean[][] availability
+        -int maxShiftsPerMonth
+        -int assignedShiftsCount
+    }
+    
+    class Venue {
+        -int id
+        -String name
+        -int capacity
+        -int requiredExperienceLevel
+    }
+    
+    class Event {
+        -int id
+        -int day
+        -int shift
+        -int requiredWaiters
+        -int minExperienceLevel
+    }
+    
+    class MonthSchedule {
+        -Map~Event, List~Waiter~~ assignments
+    }
+
+    %% Genetic Algorithm Models
+    class Chromosome {
+        -MonthSchedule schedule
+    }
+    
+    class Individual {
+        -Chromosome chromosome
+        -double fitness
+    }
+    
+    class Population {
+        -List~Individual~ individuals
+    }
+    
+    class GeneticEngine {
+        -BusinessContext context
+        -int populationSize
+        -int maxGenerations
+        -double crossoverRate
+        -double mutationRate
+    }
+
+    %% Relationships
+    BusinessContext *-- Waiter : manages
+    BusinessContext *-- Event : manages
+    BusinessContext *-- Venue : manages
+    
+    Event --> Venue : happens at
+    Waiter --> Venue : prefers (optional)
+    
+    MonthSchedule --> Event : maps to
+    MonthSchedule --> Waiter : assigns
+    
+    Chromosome *-- MonthSchedule : contains
+    Individual *-- Chromosome : wraps
+    Population *-- Individual : groups
+    
+    GeneticEngine --> Population : evolves
+    GeneticEngine --> BusinessContext : uses
+```

@@ -1,0 +1,100 @@
+Package: Business
+    normal class BusinessContext
+        public BusinessContext(): Initializes empty lists for waiters, events, and venues.
+        public List<Waiter> getWaiters(): Returns the list of all waiters.
+        public Waiter getWaiterById(int id): Searches for and returns a waiter by their ID.
+        public void addWaiter(Waiter w): Adds a new waiter to the context.
+
+    normal class Event
+        public int getDay(): Returns the day of the month this event occurs.
+        public boolean conflictsWith(Event other): Checks if this event overlaps in time/day with another event.
+        public int getRequiredWaiters(): Returns how many staff members are needed for this event.
+
+    normal class MonthSchedule
+        public void assignWaiterToEvent(Event event, Waiter waiter): Adds a waiter to the assignment list of a specific event.
+        public Map<Event, List<Waiter>> getAssignments(): Returns the full mapping of events to their assigned waiters.
+        public int getAssignedCount(Event event): Returns how many waiters are currently assigned to a specific event.
+
+    normal class Venue
+        public String getName(): Returns the name of the venue location.
+        public int getCapacity(): Returns the maximum number of people the venue can hold.
+
+    normal class Waiter
+        public boolean isAvailable(int day): Checks the waiter's internal availability array for a specific day.
+        public int getExperienceLevel(): Returns the waiter's skill/experience level.
+
+
+Package: Constraints
+    interface Constraint
+        boolean isSatisfied(MonthSchedule schedule, BusinessContext context): Returns true if the schedule perfectly meets this rule.
+        int calculatePenalty(MonthSchedule schedule, BusinessContext context): Returns a numerical penalty score based on how badly the rule is broken.
+
+    abstract class AbstractConstraint implements Constraint
+        public String getConstraintName(): Returns the identifier name of the constraint.
+        public int getWeight(): Returns the importance/weight of this constraint in the fitness calculation.
+
+    normal class AvailabilityConstraint extends AbstractConstraint
+        @Override public int calculatePenalty(...): Penalizes assignments where a waiter is scheduled on a day they marked as unavailable.
+
+    normal class ExperienceConstraint extends AbstractConstraint
+        @Override public int calculatePenalty(...): Penalizes assignments where a waiter's experience level is lower than the event's requirement.
+
+    normal class FairnessConstraint extends AbstractConstraint
+        @Override public int calculatePenalty(...): Penalizes schedules where some waiters have significantly more or fewer shifts than the average.
+
+    normal class MinWaitersConstraint extends AbstractConstraint
+        @Override public int calculatePenalty(...): Penalizes events that do not have the exact number of required waiters assigned.
+
+    normal class NoDoubleShiftConstraint extends AbstractConstraint
+        @Override public int calculatePenalty(...): Penalizes cases where a waiter is assigned to two events that happen at the same time (conflicting shifts).
+
+
+Package: GeneticAlgorithm
+    interface Selection
+        Individual select(Population population): Defines how to pick a "parent" individual from the population.
+
+    interface Crossover
+        MonthSchedule crossover(...): Defines how to combine two parent schedules into a new "child" schedule.
+
+    interface Mutation
+        void mutate(...): Defines how to randomly modify a schedule to maintain genetic diversity.
+
+    normal class GeneticEngine
+        public Individual run(): Executes the main genetic algorithm loop (evolve, evaluate, select) to find the best schedule.
+        private Population initializePopulation(): Creates the first generation of random schedules.
+
+    normal class Individual
+        public MonthSchedule getSchedule(): Returns the schedule represented by this individual.
+        public double getFitness(): Returns the fitness score (how "good" this schedule is).
+
+    normal class Population
+        public Individual getBestIndividual(): Returns the individual with the highest fitness score in the current group.
+        public void sortByFitnessDescending(): Reorders the population from best to worst.
+
+    normal class Fitness
+        public double calculateFitness(...): Computes a 0.0 to 1.0 score for an individual by summing all constraint penalties.
+
+    normal class TournamentSelection implements Selection
+        @Override public Individual select(...): Picks a few random individuals and returns the best one among them.
+
+    normal class EventCrossover implements Crossover
+        @Override public MonthSchedule crossover(...): Creates a child by randomly inheriting event assignments from either parent 1 or parent 2.
+
+    normal class SwapMutation implements Mutation
+        @Override public void mutate(...): With a small probability, replaces an assigned waiter in an event with a random waiter from the pool.
+
+
+Package: Data
+    normal class DatabaseManager
+        public static Connection getConnection(): Establishes and returns a connection to the local SQL Server database.
+
+    normal class DataLoader
+        public static BusinessContext load(): Queries the database to populate the BusinessContext with Venues, Events, and Waiters.
+
+    normal class DataSaver
+        public static void saveSchedule(...): Writes the best-found schedule assignments back into the database "Assignments" table.
+
+
+Package: Run
+    normal class Main
+        public static void main(String[] args): The entry point that orchestrates loading data, running the engine, and saving results.

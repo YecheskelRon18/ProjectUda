@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UDA Scheduler - Home</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .hero-section {
+            height: calc(100vh - 70px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 10%;
+        }
+        .hero-section h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+        .hero-section p {
+            font-size: 1.25rem;
+            color: var(--text-dim);
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+        }
+        .floating-blob {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: var(--primary);
+            filter: blur(100px);
+            opacity: 0.1;
+            z-index: -1;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-blob" style="top: 10%; left: 10%;"></div>
+    <div class="floating-blob" style="bottom: 10%; right: 10%; background: var(--accent-neon);"></div>
+
+    <nav class="top-nav">
+        <a href="HomePage.html" class="logo-link">UDA</a>
+        <div class="nav-links">
+            <a href="AboutUs.html">About us</a>
+            <a href="AlgorithmInfo.html">Algorithm Info</a>
+            <a href="HowToUse.html">How To Use</a>
+            <a href="Login.html">Sign In</a>
+            <a href="Register.html" class="btn primary-btn" style="padding: 0.5rem 1rem;">Sign Up</a>
+        </div>
+    </nav>
+    <main class="hero-section">
+        <h1>Workforce <span class="highlight">Optimization</span> <br>Engine</h1>
+        <p>The most advanced Genetic Algorithm for venue and waiter scheduling. Maximize efficiency, minimize conflicts.</p>
+        <div class="hero-actions">
+            <a href="Register.html" class="btn primary-btn" style="padding: 1rem 2.5rem; font-size: 1.1rem;">Get Started for Free</a>
+            <a href="AboutUs.html" class="btn" style="color: var(--text-main); margin-left: 1rem;">Learn More →</a>
+        </div>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -3,32 +3,51 @@ package Business;
 import java.util.*;
 
 public class BusinessContext {
-    private final Map<Integer, Event> eventsById = new HashMap<>();
-    private final Map<Integer, Waiter> waitersById = new HashMap<>();
-    private final Map<Integer, Venue> venuesById = new HashMap<>();
+    private List<Waiter> waiters;
+    private List<Event> events;
+    private List<Venue> venues;
 
-    public void addEvent(Event event) { eventsById.put(event.getEventId(), event); }
-    public void addWaiter(Waiter waiter) { waitersById.put(waiter.getWaiterId(), waiter); }
-    public void addVenue(Venue venue) { venuesById.put(venue.getVenueId(), venue); }
-
-    public Event getEvent(int eventId) { return eventsById.get(eventId); }
-    public Waiter getWaiter(int waiterId) { return waitersById.get(waiterId); }
-    public Venue getVenue(int venueId) { return venuesById.get(venueId); }
-
-    public Collection<Event> getAllEvents() { return eventsById.values(); }
-    public Collection<Waiter> getAllWaiters() { return waitersById.values(); }
-    public Collection<Venue> getAllVenues() { return venuesById.values(); }
-
-
-    public List<Event> getEventsByDay(int day) {
-        List<Event> res = new ArrayList<>();
-        for (Event event : eventsById.values()) if (event.getDay() == day) res.add(event);
-        return res;
+    public BusinessContext(List<Waiter> waiters, List<Event> events, List<Venue> venues) {
+        this.waiters = waiters != null ? new ArrayList<>(waiters) : new ArrayList<>();
+        this.events = events != null ? new ArrayList<>(events) : new ArrayList<>();
+        this.venues = venues != null ? new ArrayList<>(venues) : new ArrayList<>();
     }
 
+    public BusinessContext() {
+        this.waiters = new ArrayList<>();
+        this.events = new ArrayList<>();
+        this.venues = new ArrayList<>();
+    }
+
+    public List<Waiter> getWaiters() { return waiters; }
+    public List<Event> getEvents() { return events; }
+    public List<Venue> getVenues() { return venues; }
+
+    public Waiter getWaiterById(int id) {
+        for (Waiter w : waiters) { if (w.getId() == id) return w; }
+        return null;
+    }
+
+    public Event getEventById(int id) {
+        for (Event e : events) { if (e.getId() == id) return e; }
+        return null;
+    }
+
+    public Venue getVenueById(int id) {
+        for (Venue v : venues) { if (v.getId() == id) return v; }
+        return null;
+    }
+
+    public int getNumberOfWaiters() { return waiters.size(); }
+    public int getNumberOfEvents() { return events.size(); }
+
+    public void addWaiter(Waiter w) { waiters.add(w); }
+    public void addEvent(Event e) { events.add(e); }
+    public void addVenue(Venue v) { venues.add(v); }
+
     public void clearAll() {
-        eventsById.clear();
-        waitersById.clear();
-        venuesById.clear();
+        waiters.clear();
+        events.clear();
+        venues.clear();
     }
 }

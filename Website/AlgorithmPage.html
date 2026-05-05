@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - UDA Scheduler</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="top-nav">
+        <a href="HomePage.html" class="logo-link">UDA</a>
+        <div class="nav-links">
+            <a href="AboutUs.html">About us</a>
+            <a href="AlgorithmInfo.html">Algorithm Info</a>
+            <a href="HowToUse.html">How To Use</a>
+            <a href="AdminPage.html" id="admin-link" class="hidden">Admin Panel</a>
+            <a href="#" id="logout-btn" class="btn primary-btn" style="padding: 0.5rem 1rem;">Log Out</a>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+        <!-- Left: Control Panel -->
+        <aside class="glass-card control-panel">
+            <div>
+                <h2 class="highlight">Control Panel</h2>
+                <p style="color: var(--text-dim); font-size: 0.85rem; margin-top: 0.25rem;">Configure AI Engine Parameters</p>
+            </div>
+
+            <div class="control-group">
+                <label>Population Size <span id="val-pop">50</span></label>
+                <input type="range" id="param-pop" min="10" max="200" value="50">
+                <p style="font-size: 0.75rem; color: var(--text-dim);">Higher values improve accuracy but slow down processing.</p>
+            </div>
+
+            <div class="control-group">
+                <label>Mutation Rate <span id="val-mut">0.05</span></label>
+                <input type="range" id="param-mut" min="0.01" max="0.5" step="0.01" value="0.05">
+                <p style="font-size: 0.75rem; color: var(--text-dim);">Controls the randomness to avoid local optima.</p>
+            </div>
+
+            <div class="control-group">
+                <label>Max Generations <span id="val-gen">100</span></label>
+                <input type="range" id="param-gen" min="10" max="500" value="100">
+                <p style="font-size: 0.75rem; color: var(--text-dim);">Number of iterations the engine will perform.</p>
+            </div>
+
+            <button id="run-btn" class="btn primary-btn full-width" style="margin-top: 1rem; height: 50px; font-size: 1.1rem;">
+                Run Optimization
+            </button>
+
+            <div id="status-display" class="hidden" style="text-align: center; margin-top: 1rem;">
+                <p id="status-text" class="loading-pulse" style="color: var(--secondary);">AI Engine Processing...</p>
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid var(--glass-border); margin: 1.5rem 0;">
+
+            <div>
+                <h3 class="highlight" style="font-size: 1rem;">Data Management</h3>
+                <p style="color: var(--text-dim); font-size: 0.75rem;">Upload CSV files to populate system</p>
+            </div>
+
+            <div class="control-group" style="margin-top: 1rem;">
+                <label style="font-size: 0.75rem;">Waiters CSV</label>
+                <input type="file" id="csv-waiters" accept=".csv" style="font-size: 0.75rem; color: var(--text-dim);">
+            </div>
+            <div class="control-group">
+                <label style="font-size: 0.75rem;">Venues CSV</label>
+                <input type="file" id="csv-venues" accept=".csv" style="font-size: 0.75rem; color: var(--text-dim);">
+            </div>
+            <div class="control-group">
+                <label style="font-size: 0.75rem;">Events CSV</label>
+                <input type="file" id="csv-events" accept=".csv" style="font-size: 0.75rem; color: var(--text-dim);">
+            </div>
+
+            <button id="upload-btn" class="btn" style="background: rgba(124, 58, 237, 0.2); color: var(--secondary); border: 1px solid var(--primary); width: 100%; margin-top: 0.5rem; font-size: 0.85rem;">
+                Sync Data to SQL
+            </button>
+        </aside>
+
+        <!-- Right: Results Panel -->
+        <section class="glass-card results-panel">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h2 class="highlight">Optimized Schedule</h2>
+                    <p style="color: var(--text-dim); font-size: 0.85rem;">Generated results based on current constraints</p>
+                </div>
+                <div id="result-stats" class="hidden" style="text-align: right;">
+                    <span class="badge badge-success">Fitness Score: <span id="fitness-val">0.98</span></span>
+                </div>
+            </div>
+
+            <div id="no-results" style="margin-top: 5rem; text-align: center; color: var(--text-dim);">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">🧬</div>
+                <p>No results yet. Adjust parameters and click "Run Optimization" to begin.</p>
+            </div>
+
+            <table id="results-table" class="data-table hidden">
+                <thead>
+                    <tr>
+                        <th>Waiter</th>
+                        <th>Venue</th>
+                        <th>Shift Time</th>
+                        <th>Event</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="results-body">
+                    <!-- Results populated by JS -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+        // Real-time slider value updates
+        const sliders = [
+            { id: 'param-pop', display: 'val-pop' },
+            { id: 'param-mut', display: 'val-mut' },
+            { id: 'param-gen', display: 'val-gen' }
+        ];
+
+        sliders.forEach(s => {
+            const input = document.getElementById(s.id);
+            const display = document.getElementById(s.display);
+            input.addEventListener('input', () => display.textContent = input.value);
+        });
+    </script>
+</body>
+</html>

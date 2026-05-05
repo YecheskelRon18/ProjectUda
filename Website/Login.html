@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - UDA Scheduler</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+    <nav class="top-nav">
+        <a href="HomePage.html" class="logo-link">UDA</a>
+        <div class="nav-links">
+            <a href="AboutUs.html">About us</a>
+            <a href="AlgorithmInfo.html">Algorithm Info</a>
+            <a href="HowToUse.html">How To Use</a>
+            <a href="Register.html">Sign Up</a>
+        </div>
+    </nav>
+    <div class="auth-center-container">
+        <div class="card glassmorphism auth-card">
+            <div class="logo-link" style="display: block; margin-bottom: 1rem;">UDA</div>
+            <h2 style="margin-bottom: 2rem;">Welcome Back</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="username" placeholder="Enter username" required>
+                </div>
+                <div class="form-group" style="margin-top: 1rem;">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn primary-btn full-width" style="margin-top: 2rem;">Login</button>
+                <p id="error-msg" class="error-text hidden" style="color: var(--danger); margin-top: 1rem;">Invalid credentials.</p>
+                <p style="margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-dim);">
+                    Don't have an account? <a href="Register.html" style="color: var(--primary);">Sign up</a>
+                </p>
+            </form>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

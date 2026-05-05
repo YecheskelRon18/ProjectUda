@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algorithm Info - UDA Scheduler</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="top-nav">
+        <a href="HomePage.html" class="logo-link">UDA</a>
+        <div class="nav-links">
+            <a href="AboutUs.html">About us</a>
+            <a href="AlgorithmInfo.html">Algorithm Info</a>
+            <a href="HowToUse.html">How To Use</a>
+            <a href="Login.html">Sign In</a>
+            <a href="Register.html" class="btn primary-btn" style="padding: 0.5rem 1rem;">Sign Up</a>
+        </div>
+    </nav>
+    <main class="hero-section" style="padding-top: 4rem;">
+        <h1>The <span class="highlight">Genetic Engine</span></h1>
+        <p style="max-width: 800px; margin: 0 auto;">Our system uses an evolutionary approach to find the most efficient schedules.</p>
+        
+        <div class="dashboard-grid mt-4" style="text-align: left; max-width: 1000px; margin: 2rem auto;">
+            <div class="card glassmorphism">
+                <h3>1. Initial Population</h3>
+                <p>The engine starts by creating hundreds of random schedules. Most are terrible, but some are slightly better than others.</p>
+            </div>
+            <div class="card glassmorphism">
+                <h3>2. Selection & Fitness</h3>
+                <p>We score every schedule based on "Fitness." Higher scores go to schedules that respect all waiter availabilities and venue capacities.</p>
+            </div>
+            <div class="card glassmorphism">
+                <h3>3. Crossover & Mutation</h3>
+                <p>The best schedules "breed" to create new offspring. Small random mutations ensure we find creative solutions that humans might miss.</p>
+            </div>
+            <div class="card glassmorphism">
+                <h3>4. Evolution</h3>
+                <p>Over hundreds of generations, the population evolves until only the most perfect, constraint-free schedule remains.</p>
+            </div>
+        </div>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>

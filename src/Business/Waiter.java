@@ -1,35 +1,51 @@
 package Business;
 
-import java.util.Arrays;
+import java.util.Objects;
 
 public class Waiter {
-    private final int waiterId;
-    private final int experience;
-    private  boolean[] availabilityByDay;
-    private final String FirstName;
+    private int id;
+    private String name;
+    private int experienceLevel;
+    private boolean[] availability; // index = day (0-30), one slot per day
+    private int maxShiftsPerMonth;
 
-    public Waiter(int waiterId, int experience, boolean[] availabilityByDay, String FirstName) {
-        this.waiterId = waiterId;
-        this.experience = experience;
-        this.availabilityByDay = availabilityByDay;
-        this.FirstName = FirstName;
+    public Waiter(int id, String name, int experienceLevel, boolean[] availability, int maxShiftsPerMonth) {
+        this.id = id;
+        this.name = name;
+        this.experienceLevel = experienceLevel;
+        this.availability = availability;
+        this.maxShiftsPerMonth = maxShiftsPerMonth;
     }
 
-    public int getWaiterId() { return waiterId; }
-    public int getExperience() { return experience; }
+    public int getId() { return id; }
+    public String getName() { return name; }
+    public int getExperienceLevel() { return experienceLevel; }
+    public boolean[] getAvailability() { return availability; }
+    public int getMaxShiftsPerMonth() { return maxShiftsPerMonth; }
+
+    public void setAvailability(boolean[] availability) { this.availability = availability; }
 
     public boolean isAvailable(int day) {
-        if (availabilityByDay == null) return false;
-        if (day < 0 || day >= availabilityByDay.length) return false;
-        return availabilityByDay[day];
-    }
-    public void setAvailabilityByDay(boolean[] availabilityByDay) {
-        this.availabilityByDay = availabilityByDay;
+        if (availability == null) return false;
+        if (day < 0 || day >= availability.length) return false;
+        return availability[day];
     }
 
-    public boolean[] getAvailabilityByDay() {
-        return availabilityByDay;
+    @Override
+    public String toString() {
+        return "Waiter{" + "id=" + id + ", name='" + name + '\'' + ", experienceLevel=" + experienceLevel + '}';
     }
 
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Waiter waiter = (Waiter) o;
+        return id == waiter.id;
+    }
 
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
+    }
 }

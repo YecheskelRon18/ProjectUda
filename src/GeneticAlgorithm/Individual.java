@@ -1,18 +1,26 @@
 package GeneticAlgorithm;
 
-public class Individual {
-    private Chromosome chromosome;
-    private double fitnessScore;
+import Business.MonthSchedule;
 
-    public Individual(Chromosome chromosome) {
-        this.chromosome = chromosome;
-        this.fitnessScore = -1;
+public class Individual {
+    private MonthSchedule schedule;
+    private double fitness;
+
+    public Individual(MonthSchedule schedule) {
+        this.schedule = schedule;
+        this.fitness = 0.0;
     }
 
-    public Chromosome getChromosome() { return chromosome; }
-    public void setChromosome(Chromosome chromosome) { this.chromosome = chromosome; }
+    public Individual(MonthSchedule schedule, double fitness) {
+        this.schedule = schedule;
+        this.fitness = fitness;
+    }
 
-    public double getFitnessScore() { return fitnessScore; }
-    public void setFitnessScore(double fitnessScore) { this.fitnessScore = fitnessScore; }
+    public MonthSchedule getSchedule() { return schedule; }
+    public double getFitness() { return fitness; }
+    public void setFitness(double fitness) { this.fitness = fitness; }
+
+    public Individual deepCopy() {
+        return new Individual(schedule.deepCopy(), fitness);
+    }
 }
-

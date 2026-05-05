@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - UDA Scheduler</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .stat-card h3 {
+            color: var(--text-dim);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+        .stat-card .value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent-neon);
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <a href="HomePage.html" class="logo-link">UDA</a>
+        <div class="nav-links">
+            <a href="AlgorithmPage.html">Dashboard</a>
+            <a href="AboutUs.html">About us</a>
+            <a href="#" id="logout-btn" class="btn primary-btn" style="padding: 0.5rem 1rem;">Log Out</a>
+        </div>
+    </nav>
+
+    <main style="padding: 2rem 5%;">
+        <div style="margin-bottom: 2rem;">
+            <h1 class="highlight">System Overview</h1>
+            <p style="color: var(--text-dim);">Administrative Control Center</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="glass-card stat-card">
+                <h3>Total Users</h3>
+                <div class="value" id="stat-users">12</div>
+            </div>
+            <div class="glass-card stat-card">
+                <h3>Algorithm Runs</h3>
+                <div class="value" id="stat-runs">154</div>
+            </div>
+            <div class="glass-card stat-card">
+                <h3>Active Sessions</h3>
+                <div class="value" id="stat-sessions">3</div>
+            </div>
+            <div class="glass-card stat-card">
+                <h3>System Health</h3>
+                <div class="value" style="color: var(--success);">100%</div>
+            </div>
+        </div>
+
+        <div class="glass-card" style="padding: 2rem;">
+            <h2 style="margin-bottom: 1.5rem;">System Logs</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Timestamp</th>
+                        <th>User</th>
+                        <th>Action</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="logs-body">
+                    <tr>
+                        <td>2026-05-03 14:20</td>
+                        <td>admin</td>
+                        <td>Algorithm Run</td>
+                        <td><span class="badge badge-success">Completed</span></td>
+                    </tr>
+                    <tr>
+                        <td>2026-05-03 14:15</td>
+                        <td>waiter_john</td>
+                        <td>Login</td>
+                        <td><span class="badge badge-success">Success</span></td>
+                    </tr>
+                    <tr>
+                        <td>2026-05-03 14:10</td>
+                        <td>guest_12</td>
+                        <td>Registration</td>
+                        <td><span class="badge badge-danger">Failed</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

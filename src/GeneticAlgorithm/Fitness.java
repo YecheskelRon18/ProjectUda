@@ -1,34 +1,22 @@
 package GeneticAlgorithm;
 
 import Business.BusinessContext;
-import Constraints.Constraint;
-
-import java.util.*;
+import Business.MonthSchedule;
+import Constraints.Constraints;
 
 public class Fitness {
-    private final BusinessContext context;
-    private final List<Constraint> constraints;
+    private Constraints constraints;
 
-    public Fitness(BusinessContext context, List<Constraint> constraints) {
-        this.context = context;
+    public Fitness(Constraints constraints) {
         this.constraints = constraints;
     }
 
-    public BusinessContext getContext() { return context; }
-    public List<Constraint> getConstraints() { return constraints; }
-
-    public double evaluate(Individual individual) {
-        // 1) בדיקת constraints
-        for (Constraint c : constraints) {
-            if (!c.isSatisfied(individual)) {
-                // TODO: אתה יכול להחזיר penalty קשוח או 0 או מינוס גדול
-                return -1_000_000;
-            }
-        }
-
-        // 2) ניקוד איכות (לפי מה שתרצה: הוגנות, ניסיון, התאמת קיבולת וכו)
-        // TODO: חשב fitness אמיתי
-        return 0;
+    public double calculateFitness(Individual individual, BusinessContext context) {
+        MonthSchedule schedule = individual.getSchedule();
+        int totalPenalty = constraints.calculateTotalPenalty(schedule, context);
+        
+        double fitness = 1.0 / (1.0 + totalPenalty);
+        individual.setFitness(fitness);
+        return fitness;
     }
 }
-
